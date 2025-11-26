@@ -77,7 +77,7 @@ int main(int argc, char* argv[])
         // TODO #3: create *num_trans* threads and push_back() each one to t_vec
         for(size_t i = 0; i < num_trans; ++i)
         {
-                t_vec.push_back(std::thread(teller_thread));
+                t_vec.push_back(std::thread(teller_thread, &B, trans_arr[i]));
         }
 
         for(std::thread& t: t_vec) t.join();
@@ -92,7 +92,7 @@ int main(int argc, char* argv[])
         // TODO #4: create *num_trans* threads and push_back() each one to t_vec2
         for(size_t i = 0; i < num_trans; ++i)
         {
-                t_vec2.push_back(std::thread(teller_threadsafe));
+                t_vec2.push_back(std::thread(teller_threadsafe, &C, trans_arr[i]));
         }
         // TODO #5: join all threads in t_vec2
         for(std::thread& t: t_vec2) t.join();
